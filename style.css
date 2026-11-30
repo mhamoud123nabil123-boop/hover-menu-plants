@@ -1,0 +1,83 @@
+*{
+    box-sizing: border-box;
+    padding: 0px;
+    margin: 0px;
+}
+body{
+    background:linear-gradient(#360101, #03032f);
+    height: 100vh;
+}
+section{
+    background: url(star.png);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+ul{
+    text-align: center;
+    list-style: none;
+}
+ul li{
+    background-color: rgb(29, 29, 203);
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 20px;
+    transition: 0.5s;
+    width: 120px;
+}
+ul li a{
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    pointer-events: none;
+}
+
+ul li:hover{
+    transform: scale(2);
+    background-color: rgb(186, 22, 177);
+}
+
+ul:hover  li:not(:hover){
+    opacity: 0;
+}
+
+ul li::after{
+    content: attr(data-text);
+    color: white;
+    left: 50%;
+    top: 50%;
+    position: absolute;
+    transform: translate(-50%,-50%);
+    font-size: 80px;
+    font-weight: 900;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    letter-spacing: 100px;
+    transition: 0.5s;
+}
+ul li:hover::after{
+    opacity:0.5;
+    letter-spacing: 5px;
+}
+
+ul::before{
+    content: "";
+    width: 180px;
+    height: 80px;
+    left: 50%;
+    top: 50%;
+    position: absolute;
+    transform: translate(-50%,70%);
+    opacity: 0;
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 0 120px red;
+    transition: 0.5s;
+}
+
+ul:hover::before{
+    opacity: 0.5;
+    width: 80px;
+}
